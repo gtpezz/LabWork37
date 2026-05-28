@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LabWork37.MainPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollView>
+            <VerticalStackLayout>
+                <Entry Placeholder="Введите значение" x:Name="SearchFileEntry" TextChanged="SearchFileEntry_TextChanged"/>
+                <ListView x:Name="FilesListView">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Label Text="{Binding Name}" Grid.Column="0"/>
+                                    <Label Text="{Binding Extension}" Grid.Column="1"/>
+                                    <Label Text="{Binding FullName}" Grid.Column="2"/>
+                                    <Label Text="{Binding Length}" Grid.Column="3"/>
+                                    <Label Text="{Binding CreationTime}" Grid.Column="4"/>
+                                    <Label Text="{Binding LastWriteTime}" Grid.Column="5"/>
+                                </Grid>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1">
+            <Button Text="Сбросить фильтр" x:Name="ResetButton" Clicked="ResetButton_Clicked"/>
+        </VerticalStackLayout>
+        
+        <VerticalStackLayout Grid.Row="2">
+            <Label x:Name="StatusLabel"/>
+        </VerticalStackLayout>
+        
+        <VerticalStackLayout Grid.Row="3">
+            <DatePicker x:Name="FileDatePicker" DateSelected="FileDatePicker_DateSelected"/>
+            <HorizontalStackLayout>
+                <Label Text="Показать файлы, измененные после"/>
+                <CheckBox x:Name="ConfirmCheckBox" CheckedChanged="ConfirmCheckBox_CheckedChanged"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="4">
+            <Picker x:Name="DatePickerFilter"
+                    Title="Выберите значение"
+                    SelectedIndexChanged="DatePickerFilter_SelectedIndexChanged">
+                <Picker.Items>
+                    <x:String>сегодня</x:String>
+                    <x:String>за последнюю неделю</x:String>
+                    <x:String>в этом месяце</x:String>
+                </Picker.Items>
+            </Picker>
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>
